@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+
+% Codificação e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% Tipografia e layout
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm, headheight=22pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% Cores, caixas e listas
+\usepackage[dvipsnames]{xcolor}
+\definecolor{PrimaryBlue}{HTML}{1B3A5C}
+\definecolor{AccentTeal}{HTML}{1E6F73}
+\definecolor{SoftBg}{HTML}{F4F7FA}
+\definecolor{HookBg}{HTML}{F2F8F7}
+\definecolor{MutedGray}{HTML}{5A6772}
+\definecolor{BorderGray}{HTML}{D0D8E0}
+
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.32em, topsep=0.3em, parsep=0.1em}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=0.32em, topsep=0.3em}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+% Caixas didáticas para roteiro
+\newtcolorbox{blocometa}[1]{
+  colback=SoftBg,
+  colframe=PrimaryBlue,
+  coltitle=white,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2pt, boxsep=4pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+\newtcolorbox{gancho}[1][Gancho para a fala e pr{\'o}ximas partes]{
+  breakable,
+  colback=HookBg,
+  colframe=AccentTeal,
+  coltitle=white,
+  leftrule=2.5pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2pt, boxsep=4pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+% Títulos de seção
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{PrimaryBlue}}
+  {\thesection.}{0.5em}{}
+  [\vspace{2pt}\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{PrimaryBlue}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{AccentTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+% Tabelas
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% Cabeçalho e rodapé
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedGray}IHC --- Semin{\'a}rio: Percep{\c c}{\~a}o Visual e Princ{\'i}pios da Gestalt}
+\fancyhead[R]{\footnotesize\color{MutedGray}Pessoa 1: Introdu{\c c}{\~a}o e Fundamenta{\c c}{\~a}o}
+\fancyfoot[C]{\footnotesize\color{MutedGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Hiperlinks (carregar antes de abntex2cite para evitar conflito com \bibcite)
+\usepackage[colorlinks=true, linkcolor=PrimaryBlue, citecolor=AccentTeal, urlcolor=PrimaryBlue]{hyperref}
+
+% Referências (estilo autor-data em português via abntex2cite)
+\usepackage[alf,abnt-etal-list=3,abnt-etal-text=it]{abntex2cite}
+
+% Macro auxiliar para termos-chave e tempo estimado (segura para PDF bookmarks)
+\newcommand{\chave}[1]{\textbf{#1}}
+\newcommand{\tempo}[1]{\texorpdfstring{\hspace{0.5em}\allowbreak\hfill\mbox{\normalfont\footnotesize\color{MutedGray}[#1]}}{}}
+
+% =========================================================================
+\begin{document}
+
+% Cabeçalho do documento
+\begin{center}
+  {\footnotesize\color{MutedGray}\textsc{Disciplina: Interface Humano-Computador (IHC) --- Prof.\ Dr.\ Guilherme Freire Roberto}}\\[0.4em]
+  {\LARGE\bfseries\color{PrimaryBlue}Percep{\c c}{\~a}o Visual e Princ{\'i}pios da Gestalt\\no Design de Interfaces}\\[0.5em]
+  {\large\color{AccentTeal}Texto-Base em Notas Estruturadas --- Parte 1: Introdu{\c c}{\~a}o e Fundamenta{\c c}{\~a}o}\\[0.6em]
+  {\small\color{MutedGray}Roteiro conceitual para apresenta{\c c}{\~a}o oral (15 a 25 minutos; alvo: $\sim$19 minutos)}
+\end{center}
+
+\vspace{0.3em}
+\begin{blocometa}{Objetivo desta Parte e Alinhamento com o Semin{\'a}rio}
+\begin{itemize}
+  \item \chave{Escopo da Pessoa 1:} contextualizar a relev{\^a}ncia da percep{\c c}{\~a}o visual em IHC, apresentar as origens psicol{\'o}gicas da Gestalt e sua adapta{\c c}{\~a}o ao design, e fundamentar o processamento visual e as leis de agrupamento e figura--fundo.
+  \item \chave{Distribui{\c c}{\~a}o sugerida do tempo:} Se{\c c}{\~a}o 1 --- Introdu{\c c}{\~a}o ($\sim$4--5 min) \textbar{} Se{\c c}{\~a}o 2 --- Fundamenta{\c c}{\~a}o Te{\'o}rica ($\sim$13--17 min).
+  \item \chave{Papel no grupo:} fornecer o vocabul{\'a}rio cient{\'i}fico exato para a \chave{Pessoa 2} (CSS/Grid, Design Systems, carga cognitiva, acessibilidade e \emph{dark patterns}) e para a \chave{Pessoa 3} (auditoria visual com Heur{\'i}sticas de Nielsen, limites culturais e novos paradigmas como VUI, VR/AR e IA).
+\end{itemize}
+\end{blocometa}
+
+\vspace{0.4em}
+\tableofcontents
+\vspace{0.6em}
+
+% =========================================================================
+\section[Introdu{\c c}{\~a}o (4--5 min)]{Introdu{\c c}{\~a}o \tempo{$\sim$4--5 min}}
+
+\subsection[Contextualiza{\c c}{\~a}o: Interfaces como Artefatos Perceptuais e Cognitivos]{Contextualiza{\c c}{\~a}o: Interfaces como Artefatos Perceptuais e Cognitivos \tempo{$\sim$1--1,5 min}}
+
+\begin{itemize}
+  \item \chave{Predom{\'i}nio do canal visual:} a comunica{\c c}{\~a}o mediada por tecnologias contempor{\^a}neas exp{\~o}e o indiv{\'i}duo continuamente a m{\'u}ltiplos est{\'i}mulos visuais, cuja capacidade informacional {\'e} muito mais ampla do que a dos demais sentidos \cite{gomesfilho2008}.
+  \item \chave{Cogni{\c c}{\~a}o apoiada por ferramentas externas:} segundo \citeonline{ware2004} (retomando Hutchins, 1995), pensar n{\~a}o ocorre isoladamente ``dentro da cabe{\c c}a'' --- realizamos grande parte do trabalho cognitivo em intera{\c c}{\~a}o com artefatos externos, especialmente sistemas computacionais e interfaces gr{\'a}ficas.
+  \item \chave{Problema central da percep{\c c}{\~a}o visual em IHC:} retomando a quest{\~a}o fundadora de Wertheimer (1923, \emph{apud} \citeonline{palmer1992}), como o c{\'e}rebro transforma uma justaposi{\c c}{\~a}o de pontos luminosos e cores na retina (ou pixels em uma tela) em um mundo visual organizado --- com regi{\~o}es, objetos, hierarquias e grupos coerentes?
+  \item \chave{Implica{\c c}{\~a}o para IHC:} projetar uma interface n{\~a}o {\'e} apenas escolher uma est{\'e}tica agrad{\'a}vel; {\'e} estruturar est{\'i}mulos de modo compat{\'i}vel com a arquitetura do sistema visual humano \cite{ware2004}.
+\end{itemize}
+
+\subsection[Origens na Psicologia: a Escola de Berlim e a Ruptura com o Elementarismo]{Origens na Psicologia: a Escola de Berlim e a Ruptura com o Elementarismo \tempo{$\sim$1,5--2 min}}
+
+\begin{itemize}
+  \item \chave{Marco inaugural (1912):} o artigo de Max Wertheimer sobre o \emph{fen{\^o}meno phi} (percep{\c c}{\~a}o de movimento aparente puro a partir de est{\'i}mulos est{\'a}ticos alternados) {\'e} amplamente reconhecido como o in{\'i}cio da Psicologia da Gestalt, consolidada na Escola de Berlim por Wertheimer, Kurt Koffka e Wolfgang K{\"o}hler \cite{wagemans2012}.
+  \item \chave{Cr{\'i}tica {\`a} ``tese do mosaico'' (\emph{Und-Verbindung}):} em \citeonline{wertheimer1922}, o autor contesta o pressuposto dominante da psicologia cl{\'a}ssica de que fen{\^o}menos perceptuais complexos seriam mera soma aditiva (\emph{Und-Verbindung}) de sensa{\c c}{\~o}es elementares isoladas (a \emph{Mosaik- oder B{\"u}ndelthese}, ou hip{\'o}tese do feixe).
+  \item \chave{O dilema da psicologia alem{\~a}:} \citeonline{koffka1935} descreve o impasse do in{\'i}cio do s{\'e}culo XX entre uma psicologia experimental excessivamente reducionista (focada apenas em quantidade e elementos isolados) e correntes especulativas/vitalistas que abandonavam o rigor cient{\'i}fico para preservar o sentido. A solu{\c c}{\~a}o de Wertheimer foi manter simultaneamente \chave{rigor cient{\'i}fico} e \chave{significado/ordem} por meio do conceito de \emph{Gestalt} \cite{koffka1935}.
+  \item \chave{Ordem como propriedade real da percep{\c c}{\~a}o:} na vis{\~a}o gestaltista, a organiza{\c c}{\~a}o n{\~a}o {\'e} uma proje{\c c}{\~a}o arbitr{\'a}ria; as partes interagem dinamicamente formando estruturas integradas com qualidades pr{\'o}prias (\emph{Gestalten}) \cite{koffka1935,wertheimer1922}.
+  \item \chave{Corre{\c c}{\~a}o de um clich{\^e} famoso:} \citeonline{wagemans2012} destacam que a frase de Koffka {\'e} frequentemente mal citada como ``o todo {\'e} \emph{maior} que a soma das partes''. A formula{\c c}{\~a}o correta {\'e} que \chave{``o todo {\'e} \emph{diferente} da soma das partes''} (\emph{other than the sum of its parts}) --- trata-se de propriedades qualitativas emergentes, n{\~a}o de adi{\c c}{\~a}o quantitativa.
+\end{itemize}
+
+\begin{gancho}[Ponto de destaque na fala]
+Corrigir explicitamente o bord{\~a}o (``diferente'', n{\~a}o ``maior'') costuma chamar aten{\c c}{\~a}o da turma e do professor, al{\'e}m de mostrar dom{\'i}nio direto da literatura prim{\'a}ria \cite{koffka1935,wagemans2012}.
+\end{gancho}
+
+\subsection[Da Psicologia Experimental ao Design e {\`a}s Interfaces Digitais]{Da Psicologia Experimental ao Design e {\`a}s Interfaces Digitais \tempo{$\sim$1,5 min}}
+
+\begin{itemize}
+  \item \chave{Leitura visual da forma no design:} os achados da Psicologia da Percep{\c c}{\~a}o da Escola da Gestalt foram sistematizados como uma \chave{``gram{\'a}tica da imagem''} aplic{\'a}vel {\`a} concep{\c c}{\~a}o e {\`a} leitura cr{\'i}tica de objetos bidimensionais, tridimensionais e virtuais --- abrangendo design gr{\'a}fico, design de produto, arquitetura e m{\'i}dias digitais \cite{gomesfilho2008}.
+  \item \chave{Da est{\'e}tica {\`a} ci{\^e}ncia da visualiza{\c c}{\~a}o e IHC:} \citeonline{ware2004} argumenta que, ao fundamentar o design visual na ci{\^e}ncia da percep{\c c}{\~a}o, deixa-se de depender apenas de intui{\c c}{\~a}o ou conven{\c c}{\~o}es culturais: passa-se a explorar mecanismos neurais compartilhados por todos os usu{\'a}rios.
+  \item \chave{Mapa do semin{\'a}rio (transi{\c c}{\~a}o para a fundamenta{\c c}{\~a}o):}
+    \begin{enumerate}
+      \item \emph{Aqui (Parte 1):} como o sistema visual processa est{\'i}mulos e quais s{\~a}o as leis cl{\'a}ssicas e contempor{\^a}neas da Gestalt.
+      \item \emph{Na sequ{\^e}ncia (Parte 2):} tradu{\c c}{\~a}o dessas leis em c{\'o}digo/UI, Design Systems, carga cognitiva, acessibilidade e \emph{dark patterns}.
+      \item \emph{No fechamento (Parte 3):} auditoria de interfaces reais com Heur{\'i}sticas de Nielsen, limites da Gestalt e novos paradigmas (VUI, VR/AR, IA).
+    \end{enumerate}
+\end{itemize}
+
+% =========================================================================
+\section[Fundamenta{\c c}{\~a}o Te{\'o}rica: Percep{\c c}{\~a}o Visual e Leis da Gestalt (13--17 min)]{Fundamenta{\c c}{\~a}o Te{\'o}rica: Percep{\c c}{\~a}o Visual e Leis da Gestalt \tempo{$\sim$13--17 min}}
+
+\subsection[Percep{\c c}{\~a}o Visual como Processo Ativo em Est{\'a}gios]{Percep{\c c}{\~a}o Visual como Processo Ativo em Est{\'a}gios \tempo{$\sim$2,5--3 min}}
+
+Antes de listar as leis, {\'e} essencial responder \emph{onde} e \emph{por que} elas atuam na cogni{\c c}{\~a}o do usu{\'a}rio. \citeonline{ware2004} (Cap.\ 1) oferece dois modelos diretos para essa explica{\c c}{\~a}o:
+
+\subsubsection{C{\'o}digos Sensoriais vs.\ C{\'o}digos Arbitr{\'a}rios}
+\begin{itemize}
+  \item \chave{Representa{\c c}{\~o}es sensoriais:} derivam da arquitetura biol{\'o}gica do sistema visual. Possuem tr{\^e}s propriedades centrais \cite[p.~13--15]{ware2004}:
+    \begin{itemize}
+      \item \emph{Compreens{\~a}o sem treinamento:} o significado estrutural (ex.: agrupamento, contraste, contorno cont{\'i}nuo) {\'e} percebido espontaneamente.
+      \item \emph{Imediatismo sensorial:} processamento r{\'a}pido e paralelo no c{\'o}rtex visual.
+      \item \emph{Resist{\^e}ncia a vi{\'e}s instrucional:} mesmo sabendo que uma ilus{\~a}o existe, o c{\'e}rebro continua percebendo o padr{\~a}o --- ignorar esses mecanismos no design induz erros persistentes.
+    \end{itemize}
+  \item \chave{Representa{\c c}{\~o}es arbitr{\'a}rias (convencionais):} s{\~a}o socialmente constru{\'i}das (ex.: palavras, siglas, nota{\c c}{\~o}es matem{\'a}ticas, {\'i}cones abstratos); s{\~a}o muito expressivas, por{\'e}m exigem aprendizado pr{\'e}vio e variam culturalmente \cite[p.~15--17]{ware2004}.
+  \item \chave{Interfaces como sistemas h{\'i}bridos:} toda UI mistura texto/conven{\c c}{\~o}es (arbitr{\'a}rio) com layout, agrupamento e contraste (sensorial). A Gestalt atua no n{\'i}vel \chave{sensorial}, reduzindo o custo de decodifica{\c c}{\~a}o antes mesmo da leitura textual \cite{ware2004}.
+\end{itemize}
+
+\subsubsection{Modelo de Processamento Perceptual em Tr{\^e}s Est{\'a}gios}
+\citeonline{ware2004} (p.~20--22) sintetiza a percep{\c c}{\~a}o visual em tr{\^e}s est{\'a}gios complementares:
+\begin{enumerate}
+  \item \chave{Est{\'a}gio 1 --- Processamento Paralelo de Baixo N{\'i}vel (\emph{bottom-up}):} bilh{\~o}es de neur{\^o}nios no olho e no c{\'o}rtex visual prim{\'a}rio extraem simultaneamente e de forma autom{\'a}tica propriedades b{\'a}sicas da cena --- cor, orienta{\c c}{\~a}o de bordas, textura e movimento --- mantidas brevemente em mem{\'o}ria ic{\^o}nica.
+  \item \chave{Est{\'a}gio 2 --- Percep{\c c}{\~a}o de Padr{\~o}es (\emph{Pattern Perception}):} processos r{\'a}pidos e flex{\'i}veis dividem o campo visual em regi{\~o}es, superf{\'i}cies e contornos cont{\'i}nuos, combinando dados do Est{\'a}gio 1 (\emph{bottom-up}) com aten{\c c}{\~a}o guiada por objetivos (\emph{top-down}). \chave{{\'E} neste est{\'a}gio que operam as leis da Gestalt.}
+  \item \chave{Est{\'a}gio 3 --- Processamento Sequencial Orientado a Objetivos:} a aten{\c c}{\~a}o ativa ret{\'e}m apenas \chave{poucos objetos por vez na mem{\'o}ria de trabalho visual}, respondendo a ``consultas visuais'' (\emph{visual queries}) em intera{\c c}{\~a}o com a linguagem e a a{\c c}{\~a}o motora.
+\end{enumerate}
+
+\begin{gancho}[Por que isso importa para IHC?]
+O Est{\'a}gio 3 {\'e} o gargalo cognitivo do usu{\'a}rio (lento, serial e de capacidade limitada). Quando o design usa corretamente a Gestalt, transfere parte do trabalho de organiza{\c c}{\~a}o do Est{\'a}gio 3 para os Est{\'a}gios 1 e 2 --- aliviando diretamente a carga cognitiva (tema da Parte 2).
+\end{gancho}
+
+% -------------------------------------------------------------------------
+\subsection[Princ{\'i}pio Unificador: Lei da Pregn{\^a}ncia (Pr{\"a}gnanz / Boa Forma)]{Princ{\'i}pio Unificador: Lei da Pregn{\^a}ncia (\emph{Pr{\"a}gnanz} / Boa Forma) \tempo{$\sim$1,5 min}}
+
+\begin{itemize}
+  \item \chave{Lei b{\'a}sica e abrangente da Gestalt:} o campo perceptual e os objetos nele contidos tendem a assumir a organiza{\c c}{\~a}o mais \chave{simples, regular, equilibrada, sim{\'e}trica e coerente} (\emph{ausgezeichnet}) permitida pelas condi{\c c}{\~o}es do est{\'i}mulo \cite{wagemans2012,gomesfilho2008}.
+  \item \chave{Leitura visual r{\'a}pida:} segundo \citeonline{gomesfilho2008} (p.~36), quanto maior a pregn{\^a}ncia de uma forma (clareza estrutural, baixa ambiguidade e harmonia visual), maior a rapidez e a facilidade de compreens{\~a}o pelo observador; inversamente, baixa pregn{\^a}ncia exige esfor{\c c}o visual e gera ru{\'i}do interpretativo.
+  \item \chave{Opera{\c c}{\~o}es perceptuais de base na leitura da forma:} \citeonline{gomesfilho2008} (p.~29--31) descreve tr{\^e}s conceitos estruturantes que sustentam a pregn{\^a}ncia no design:
+    \begin{itemize}
+      \item \emph{Unidade:} elemento (ou conjunto de elementos) percebido como um todo autocontido.
+      \item \emph{Segrega{\c c}{\~a}o:} capacidade de separar e distinguir unidades dentro do campo visual por meio de contrastes e limites.
+      \item \emph{Unifica{\c c}{\~a}o:} grau de coer{\^e}ncia e integra{\c c}{\~a}o entre partes que compartilham equil{\'i}brio, harmonia e consist{\^e}ncia formal.
+    \end{itemize}
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection[Organiza{\c c}{\~a}o Figura--Fundo]{Organiza{\c c}{\~a}o Figura--Fundo \tempo{$\sim$2 min}}
+
+\begin{itemize}
+  \item \chave{Conceito central:} diante de duas regi{\~o}es adjacentes separadas por um contorno compartilhado, o sistema visual atribui o contorno a apenas um dos lados --- percebido como \chave{figura} (objeto com forma definida, situado {\`a} frente) --- enquanto o outro lado recua como \chave{fundo} (superf{\'i}cie sem forma pr{\'o}pria que parece continuar por tr{\'a}s da figura) \cite{wagemans2012}.
+  \item \chave{Princ{\'i}pios cl{\'a}ssicos baseados na imagem (tradi{\c c}{\~a}o de Rubin, 1915/1921, \emph{apud} \citeonline{wagemans2012}):} tendem a ser percebidas como \emph{figura} as regi{\~o}es que apresentam:
+    \begin{itemize}
+      \item \chave{Menor {\'a}rea relativa} (regi{\~o}es menores destacam-se sobre fundos maiores);
+      \item \chave{Envolvimento / conten{\c c}{\~a}o} (uma regi{\~a}o cercada por outra tende a ser figura);
+      \item \chave{Simetria} e \chave{convexidade} do contorno;
+      \item \chave{Alto contraste} (de lumin{\^a}ncia, cor ou textura) em rela{\c c}{\~a}o ao entorno \cite{gomesfilho2008,wagemans2012}.
+    \end{itemize}
+  \item \chave{Avan{\c c}os modernos (al{\'e}m da geometria pura):} \citeonline{wagemans2012} mostram que a atribui{\c c}{\~a}o figura--fundo n{\~a}o {\'e} puramente autom{\'a}tica nem isolada da cogni{\c c}{\~a}o --- sofre influ{\^e}ncia de \chave{experi{\^e}ncia pr{\'e}via} (formas familiares tendem a ser figura), \chave{aten{\c c}{\~a}o visual} e mecanismos neurais de \emph{border-ownership} (neur{\^o}nios no c{\'o}rtex visual que codificam a qual lado pertence uma borda).
+\end{itemize}
+
+\begin{gancho}[Conex{\~a}o direta com a Parte 2 e a Parte 3]
+Em UI, Figura--Fundo fundamenta hierarquia visual (modais sobre \emph{backdrop} escurecido, bot{\~o}es prim{\'a}rios vs.\ fundo da p{\'a}gina). Na \chave{Parte 2}, ser{\'a} retomado nos \emph{dark patterns} (camuflar o bot{\~a}o de cancelar assinatura reduzindo seu destaque como figura); na \chave{Parte 3}, reaparece em VR/AR, onde profundidade real altera a rela{\c c}{\~a}o figura--fundo.
+\end{gancho}
+
+% -------------------------------------------------------------------------
+\subsection[Leis Cl{\'a}ssicas de Agrupamento Perceptual]{Leis Cl{\'a}ssicas de Agrupamento Perceptual \tempo{$\sim$4--5 min}}
+
+Formulados originalmente por Wertheimer (1923, \emph{apud} \citeonline{wagemans2012,palmer1992}) e sistematizados para o design por \citeonline{gomesfilho2008} (p.~27--38), os princ{\'i}pios abaixo descrevem como elementos discretos se organizam espontaneamente em grupos:
+
+\begin{itemize}
+  \item \chave{1. Proximidade:} elementos fisicamente pr{\'o}ximos entre si no espa{\c c}o tendem a ser percebidos como pertencentes ao mesmo grupo ou unidade funcional \cite{wagemans2012,gomesfilho2008}.
+    \begin{itemize}
+      \item \emph{Ideia-chave para falar:} o espa{\c c}o em branco (vazio) n{\~a}o {\'e} ``nada'' --- {\'e} um operador ativo de agrupamento e separa{\c c}{\~a}o.
+      \item \emph{Gancho Parte 2:} tokens de \texttt{margin}/\texttt{padding}, grids em CSS e correspond{\^e}ncia entre proximidade visual e ordem sem{\^a}ntica no DOM para leitores de tela.
+    \end{itemize}
+
+  \item \chave{2. Semelhan{\c c}a:} elementos que compartilham atributos visuais --- como cor, forma, tamanho, textura ou orienta{\c c}{\~a}o --- s{\~a}o agrupados e interpretados como relacionados ou funcionalmente equivalentes \cite{wagemans2012,gomesfilho2008}.
+    \begin{itemize}
+      \item \emph{Ideia-chave para falar:} em caso de igualdade espacial, a semelhan{\c c}a orienta o agrupamento; em caso de conflito, compete diretamente com a proximidade.
+      \item \emph{Gancho Parte 2:} consist{\^e}ncia de estados de bot{\~o}es e componentes em Design Systems (Material Design, Apple HIG) e o risco de acessibilidade quando se depende \emph{apenas} da cor (daltonismo).
+    \end{itemize}
+
+  \item \chave{3. Continuidade (Boa Continuidade):} o sistema visual tende a conectar elementos ao longo de trajet{\'o}rias suaves, alinhadas e com mudan{\c c}as graduais de dire{\c c}{\~a}o, evitando quebras abruptas \cite{wagemans2012,gomesfilho2008}.
+    \begin{itemize}
+      \item \emph{Ideia-chave para falar:} linhas, alinhamentos e fluxos guiam o olhar naturalmente de um ponto a outro sem exigir esfor{\c c}o deliberado.
+      \item \emph{Gancho Parte 2:} alinhamento em grids, navega{\c c}{\~a}o em dashboards e padr{\~o}es de varredura visual (F e Z).
+    \end{itemize}
+
+  \item \chave{4. Fechamento (e Completamento de Contornos):} tend{\^e}ncia do c{\'e}rebro a preencher lacunas ou descontinuidades para perceber contornos fechados e formas completas \cite{gomesfilho2008,wagemans2012}.
+    \begin{itemize}
+      \item \emph{Refinamento cient{\'i}fico \cite{wagemans2012}:} distinguir \chave{completamento modal} (quando percebemos um contorno ilus{\'o}rio vis{\'i}vel na frente, como no tri{\^a}ngulo de Kanizsa) de \chave{completamento amodal} (quando inferimos que um objeto continua inteiro \emph{por tr{\'a}s} de outro que o oclui, via jun{\c c}{\~o}es em ``T'').
+      \item \emph{Gancho Parte 2:} {\'i}cones minimalistas, carross{\'e}is com recorte na borda (sinalizando continuidade) e uso malicioso em \emph{dark patterns}.
+    \end{itemize}
+
+  \item \chave{5. Demais princ{\'i}pios cl{\'a}ssicos (s{\'i}ntese objetiva):}
+    \begin{itemize}
+      \item \emph{Destino Comum:} elementos que se movem na mesma dire{\c c}{\~a}o e velocidade (ou que variam conjuntamente de lumin{\^a}ncia, na vers{\~a}o generalizada) s{\~a}o percebidos como um grupo --- base perceptiva para anima{\c c}{\~o}es e transi{\c c}{\~o}es em interfaces \cite{wagemans2012}.
+      \item \emph{Simetria e Paralelismo:} contornos sim{\'e}tricos e paralelos favorecem tanto o agrupamento quanto a percep{\c c}{\~a}o de equil{\'i}brio e estabilidade formal \cite{wagemans2012,gomesfilho2008}.
+    \end{itemize}
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection[Extens{\~o}es Contempor{\^a}neas da Gestalt (P{\'o}s-Escola de Berlim)]{Extens{\~o}es Contempor{\^a}neas da Gestalt (P{\'o}s-Escola de Berlim) \tempo{$\sim$2--2,5 min}}
+
+A teoria da Gestalt n{\~a}o parou na d{\'e}cada de 1920. Na psicologia cognitiva moderna, novos princ{\'i}pios foram demonstrados empiricamente e s{\~a}o centrais no design de interfaces contempor{\^a}neo:
+
+\begin{itemize}
+  \item \chave{Lei da Regi{\~a}o Comum \cite{palmer1992,wagemans2012}:}
+    \begin{itemize}
+      \item \emph{Defini{\c c}{\~a}o:} elementos localizados dentro de uma mesma regi{\~a}o espacial delimitada (por contorno, cor de fundo ou textura) tendem a ser percebidos como um grupo.
+      \item \emph{Princ{\'i}pio extr{\'i}nseco vs.\ intr{\'i}nseco:} \citeonline{palmer1992} explica por que Wertheimer n{\~a}o a listou originalmente --- enquanto proximidade e semelhan{\c c}a s{\~a}o \emph{intr{\'i}nsecas} (dependem de rela{\c c}{\~o}es entre os pr{\'o}prios elementos), a regi{\~a}o comum {\'e} \chave{extr{\'i}nseca} (depende do contexto delimitador que os envolve) e n{\~a}o pode ser reduzida a proximidade ou fechamento.
+      \item \emph{For{\c c}a dominante:} demonstra{\c c}{\~o}es fenomenol{\'o}gicas de \citeonline{palmer1992} provam que a regi{\~a}o comum {\'e} forte o bastante para \chave{superar a Proximidade e a Semelhan{\c c}a}.
+      \item \emph{Aninhamento hier{\'a}rquico e profundidade:} opera de forma hier{\'a}rquica (regi{\~o}es menores dentro de regi{\~o}es maiores, dominadas pela menor {\'a}rea envolvente) e depende de rela{\c c}{\~o}es de profundidade percebida \cite{palmer1992}.
+    \end{itemize}
+  \item \chave{Conectividade Uniforme e Sincronia:} \citeonline{wagemans2012} destacam ainda dois princ{\'i}pios modernos relevantes para telas interativas:
+    \begin{itemize}
+      \item \emph{Conectividade Uniforme} (Palmer e Rock, 1994, \emph{apud} \citeonline{wagemans2012}): elementos unidos por uma regi{\~a}o ou linha cont{\'i}nua homog{\^e}nea (ex.: conectores em fluxogramas, barras de progresso/\emph{steppers}) s{\~a}o agrupados fortemente como uma {\'u}nica unidade.
+      \item \emph{Sincronia:} elementos que mudam de estado visual ao mesmo tempo (ex.: piscam ou alternam destaque simultaneamente), mesmo sem movimento espacial, tendem a ser percebidos como relacionados \cite{wagemans2012}.
+    \end{itemize}
+\end{itemize}
+
+\begin{gancho}[Gancho direto para a Parte 2]
+A Lei da Regi{\~a}o Comum \cite{palmer1992} {\'e} a justificativa cient{\'i}fica exata para \emph{cards}, pain{\'e}is, caixas de di{\'a}logo e \emph{containers} aninhados em sistemas modernos --- tema que a Pessoa 2 traduzir{\'a} diretamente para componentes de UI.
+\end{gancho}
+
+% -------------------------------------------------------------------------
+\subsection[Intera{\c c}{\~a}o entre Princ{\'i}pios, Revis{\~a}o Cr{\'i}tica e Ponte para a Engenharia de Interface]{Intera{\c c}{\~a}o entre Princ{\'i}pios, Revis{\~a}o Cr{\'i}tica e Ponte para a Engenharia de Interface \tempo{$\sim$1,5--2 min}}
+
+\begin{itemize}
+  \item \chave{Combina{\c c}{\~a}o e competi{\c c}{\~a}o de pistas (\emph{cue combination}):} em cenas reais --- e em telas complexas --- as leis raramente atuam sozinhas; elas \chave{cooperam} (refor{\c c}ando a clareza) ou \chave{competem} entre si (gerando ambiguidade quando mal combinadas) \cite{wagemans2012}.
+  \item \chave{Limites da Gestalt cl{\'a}ssica e valida{\c c}{\~a}o contempor{\^a}nea:} \citeonline{wagemans2012} resumem quatro cr{\'i}ticas hist{\'o}ricas {\`a} Gestalt original e como a ci{\^e}ncia da vis{\~a}o moderna as superou:
+    \begin{enumerate}
+      \item \emph{Est{\'i}mulos simples demais e leis pouco precisas} $\rightarrow$ hoje quantificadas em experimentos psicof{\'i}sicos rigorosos;
+      \item \emph{Prolifera{\c c}{\~a}o de leis isoladas} $\rightarrow$ integra{\c c}{\~a}o em modelos te{\'o}ricos e computacionais unificados;
+      \item \emph{Falta de base mecanicista/neural} $\rightarrow$ descoberta de mecanismos corticais de integra{\c c}{\~a}o de contornos e \emph{border-ownership};
+      \item \emph{Foco excessivo em processamento puramente bottom-up} $\rightarrow$ reconhecimento do papel da aten{\c c}{\~a}o, da mem{\'o}ria e da experi{\^e}ncia pr{\'e}via.
+    \end{enumerate}
+  \item \chave{S{\'i}ntese operacional (Tabela~\ref{tab:sintese-gestalt}):} consolidar os princ{\'i}pios-chave e seu mapeamento direto para as pr{\'o}ximas etapas do semin{\'a}rio.
+  \item \chave{Frase de fechamento e passagem de bast{\~a}o:} \citeonline{ware2004} (p.~27) compara a aplica{\c c}{\~a}o da ci{\^e}ncia da vis{\~a}o {\`a} visualiza{\c c}{\~a}o de dados com a forma como a \chave{engenharia aplica a f{\'i}sica} a problemas pr{\'a}ticos. Entendida a ``f{\'i}sica'' da percep{\c c}{\~a}o visual, a \chave{Parte 2} mostra como a engenharia de interface traduz esses princ{\'i}pios em c{\'o}digo, acessibilidade e escolhas {\'e}ticas de design.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{S{\'i}ntese dos princ{\'i}pios de percep{\c c}{\~a}o visual e Gestalt abordados na Parte 1 e seus ganchos para as Partes 2 e 3.}
+  \label{tab:sintese-gestalt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.1cm}}
+    \toprule
+    Princ{\'i}pio & Mecanismo perceptual central & Refer{\^e}ncia-base & Gancho (Partes 2 e 3) \\
+    \midrule
+    Pregn{\^a}ncia (\emph{Pr{\"a}gnanz}) & Tend{\^e}ncia {\`a} organiza{\c c}{\~a}o mais simples, regular e est{\'a}vel poss{\'i}vel. & \cite{wagemans2012,gomesfilho2008} & Redu{\c c}{\~a}o de carga cognitiva; clareza estrutural em auditorias. \\
+    Figura--Fundo & Segrega{\c c}{\~a}o entre objeto com contorno pr{\'o}prio (frente) e fundo cont{\'i}nuo (tr{\'a}s). & \cite{wagemans2012,gomesfilho2008} & Hierarquia visual, \emph{dark patterns} e profundidade em VR/AR. \\
+    Proximidade & Elementos espacialmente pr{\'o}ximos s{\~a}o percebidos como grupo. & \cite{wagemans2012,gomesfilho2008} & Espa{\c c}amentos (\texttt{margin}/\texttt{padding}), grids e ordem do DOM. \\
+    Semelhan{\c c}a & Atributos compartilhados (cor, forma, tamanho) geram agrupamento. & \cite{wagemans2012,gomesfilho2008} & Estados de componentes em Design Systems; acessibilidade (cor). \\
+    Continuidade & Prefer{\^e}ncia por alinhamentos e trajet{\'o}rias suaves sem quebras bruscas. & \cite{wagemans2012,gomesfilho2008} & Fluxos de leitura (padr{\~o}es F e Z) e alinhamento em dashboards. \\
+    Fechamento & Preenchimento perceptual de lacunas (completamento modal e amodal). & \cite{wagemans2012,gomesfilho2008} & {\'I}cones minimalistas, sobreposi{\c c}{\~o}es e manipula{\c c}{\~a}o em \emph{dark patterns}. \\
+    Regi{\~a}o Comum & Fronteira compartilhada agrupa itens; princ{\'i}pio extr{\'i}nseco e hier{\'a}rquico. & \cite{palmer1992,wagemans2012} & \emph{Cards}, pain{\'e}is e \emph{containers} aninhados em UI. \\
+    Conectividade / Destino Comum & Liga{\c c}{\~a}o visual cont{\'i}nua ou movimento/mudan{\c c}a sincronizada cria unidade. & \cite{wagemans2012} & \emph{Steppers}, fluxogramas, anima{\c c}{\~o}es e feedback de estado. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+\bibliography{referencias}
+
+\end{document}
