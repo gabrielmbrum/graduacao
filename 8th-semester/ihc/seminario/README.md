@@ -8,6 +8,8 @@ Tempo de apresentração: 15 a 25min por pessoa (total de 45 a 115 min)
 
 Ideia geral: slides + implementação
 
+Link slides: https://canva.link/w9c6qfui91ouunl
+
 ## estrutura
 
 **Pessoa 1: Introdução e Fundamentação**
